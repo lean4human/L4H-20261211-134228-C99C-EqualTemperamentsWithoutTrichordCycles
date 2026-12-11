@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Six is included and five lies below the stated lower bound.",
+      "clause": "domain-and-quantifier",
+      "conclusion": "The classification holds separately for each eligible size.",
+      "definitions": "The source integers at least six correspond bijectively to the natural numbers satisfying the bound.",
+      "dependencies": "The bound ensures positive word length for modular indexing.",
+      "hypotheses": "The standing hypothesis sets the lower bound at six and includes every divisibility class.",
+      "nonvacuity": "The domain includes the three listed sizes and also sizes such as eight and nine.",
+      "quantifiers": "The outer quantifier covers every eligible temperament size.",
+      "scope_and_credit": "The quantifier comes from the standing setup on page nine and applies to the first question on page twenty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final two starting positions wrap around. The same rule covers length three at size six.",
+      "clause": "cyclic-word",
+      "conclusion": "Both shifted window positions are computed by reducing the offset index modulo the word length.",
+      "definitions": "The finite index represents a residue modulo the word length. A pitch is an additive residue modulo the temperament size.",
+      "dependencies": "Modulo reduction uses the positivity of the length derived from the lower bound.",
+      "hypotheses": "The lower bound on the temperament size gives at least three word positions.",
+      "nonvacuity": "Pitch words exist in this nonempty domain and must separately satisfy the window coverage condition.",
+      "quantifiers": "A word assigns one residue to each position. The offset operation is defined at every position.",
+      "scope_and_credit": "Definition Four dot One uses cyclic indexing and allows arbitrary starting pitch and repeated pitches across the word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite indices include both label endpoints. The first corresponds to the chromatic class at label two.",
+      "clause": "translation-and-window",
+      "conclusion": "Set equality with the translated representative entails membership in the requested class and gives exactly three distinct pitches in the window.",
+      "definitions": "Both the window and the representative are sets. The finite class index plus two gives the third entry of the standard representative.",
+      "dependencies": "The same translation parameter moves all three entries. Transposition is the sole class equivalence.",
+      "hypotheses": "The class-label bounds make zero, one, and the label pairwise distinct in the pitch-class group.",
+      "nonvacuity": "The standard representatives are genuine three-element sets. Any window that realizes one must have three distinct pitches.",
+      "quantifiers": "For a word, position, and class label, realization requires the existence of a common pitch-class translate.",
+      "scope_and_credit": "Feldman introduces the translation classes in the paragraph immediately before Definition Four dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size six the three class labels and three cyclic positions use the same coverage conditions.",
+      "clause": "existence-and-unique-coverage",
+      "conclusion": "Together the conjuncts demand valid coverage of windows and exactly one occurrence of every prescribed class in the same cycle.",
+      "definitions": "Both conjuncts use translated-set equality, which accepts each ordering of the chromatic representative.",
+      "dependencies": "The existence predicate uses cyclic indexing and the translation predicate defined within the target.",
+      "hypotheses": "The index sets have the prescribed length and the word starts at any pitch class.",
+      "nonvacuity": "A single concrete word must account for all classes. Uniqueness counts realizing positions.",
+      "quantifiers": "Existence chooses a whole word. Each position realizes some class and each class has a unique realizing position.",
+      "scope_and_credit": "Feldman defines scalar and zigzag after the general cycle. Each presentation falls within the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six, seven, and eleven lie in the domain and require nonexistence. All other eligible sizes require existence.",
+      "clause": "two-way-classification",
+      "conclusion": "List membership implies nonexistence. Conversely nonexistence forces membership, so every eligible size outside the list admits a cycle.",
+      "definitions": "The left side negates existence of an actual cycle and the right side expresses membership in the three-element list.",
+      "dependencies": "The finite computations and zigzag theorem supply partial evidence. The proposition itself uses the cycle definition and size bound.",
+      "hypotheses": "Both directions use the same lower bound and the same definition of cycle.",
+      "nonvacuity": "The classification asserts substantive claims both within and outside the list, with recorded finite examples on both sides.",
+      "quantifiers": "The equivalence lies inside the universal quantifier over eligible temperament sizes.",
+      "scope_and_credit": "This is Feldman’s first clause on page twenty. The second concerns temperaments with cycles and no scalar cycle.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8fc1bcf18d5cfd139ec02087bf4906630f2b74ebd8f59a3ddd12425e2d9d50e",
+  "repository": "lean4human/L4H-20261211-134228-C99C-EqualTemperamentsWithoutTrichordCycles",
+  "reviewer_operation": "site-review-F1MJcRuFApb147rEJohAPSVHQz-BBPeuBnrtrXFRkAw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the complete first clause on page twenty and the standing domain and cycle definition on page nine. The bound, cyclic word, translated sets, coverage of every position, and unique occurrence of every class account for the entire cycle predicate. The conclusion preserves both directions of the classification. The scalar question and balance enumeration have their own scope.",
+  "source_digest": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd",
+  "target_id": "proposition"
+}

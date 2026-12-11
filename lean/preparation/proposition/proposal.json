@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 6$, let $C(n)$ mean that the $n$-tone equal temperament admits a trichord cycle as defined below.",
+      "id": "domain-and-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (hn : 6 ≤ n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $m=n-3$. A trichord cycle is a cyclic word $(c_i)_{i\\in\\mathbb{Z}/m\\mathbb{Z}}$ of pitch classes with the following properties.",
+      "id": "cyclic-word",
+      "lean_fragment": "    let cyclicIndex (i : Fin (n - 3)) (offset : Nat) : Fin (n - 3) :=\n      ⟨(i.val + offset) % (n - 3), Nat.mod_lt _ (by omega)⟩\n    let windowRealizes (pitchWord : Fin (n - 3) → ZMod n) (i k : Fin (n - 3)) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pitch classes form the group $\\mathbb{Z}/n\\mathbb{Z}$. For each integer $k$ with $2\\le k\\le n-2$, let $T_k$ be the translation class of the unordered set $\\{0,1,k\\}$. Put $m=n-3$. A trichord cycle is a cyclic word $(c_i)_{i\\in\\mathbb{Z}/m\\mathbb{Z}}$ of pitch classes with the following properties. Each window $W_i=\\{c_i,c_{i+1},c_{i+2}\\}$ is a three-element set in one of the classes $T_k$.",
+      "id": "translation-and-window",
+      "lean_fragment": "    let windowRealizes (pitchWord : Fin (n - 3) → ZMod n) (i k : Fin (n - 3)) : Prop :=\n      ∃ t : ZMod n,\n        ({pitchWord i, pitchWord (cyclicIndex i 1), pitchWord (cyclicIndex i 2)} :\n          Set (ZMod n)) = {t, t + 1, t + ((k.val + 2 : Nat) : ZMod n)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A trichord cycle is a cyclic word $(c_i)_{i\\in\\mathbb{Z}/m\\mathbb{Z}}$ of pitch classes with the following properties. Each window $W_i=\\{c_i,c_{i+1},c_{i+2}\\}$ is a three-element set in one of the classes $T_k$. For each $k$ in the indicated range there is exactly one window position $i$ with $W_i\\in T_k$. Both scalar and zigzag presentations of the chromatic class $T_2$ are allowed.",
+      "id": "existence-and-unique-coverage",
+      "lean_fragment": "    let hasCycle : Prop :=\n      ∃ pitchWord : Fin (n - 3) → ZMod n,\n        (∀ i : Fin (n - 3), ∃ k : Fin (n - 3), windowRealizes pitchWord i k) ∧\n        (∀ k : Fin (n - 3), ∃! i : Fin (n - 3), windowRealizes pitchWord i k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Feldman conjectures that the temperaments with no such cycle are exactly the six-tone, seven-tone, and eleven-tone equal temperaments.\n\n$$\n\\forall n\\in\\mathbb{Z},\\qquad n\\ge 6 \\ \\Longrightarrow\\\n\\bigl(\\neg C(n)\\ \\Longleftrightarrow\\ n\\in\\{6,7,11\\}\\bigr).\n$$",
+      "id": "two-way-classification",
+      "lean_fragment": "    (¬ hasCycle) ↔ (n = 6 ∨ n = 7 ∨ n = 11)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1448b9492cc88a94a4b3277514fcd35f8f32e369",
+  "reading": {
+    "en": {
+      "contribution": "The proposed classification identifies six-tone, seven-tone, and eleven-tone equal temperament as exactly the sizes with no trichord cycle, allowing both chromatic presentations throughout.",
+      "credit": "David Victor Feldman proposed the classification in the first clause of Open Problem Thirteen dot Two. His paper reports machine verification of the three nonexistence cases and classifies zigzag cycles separately.",
+      "motivation": "Consecutive three-note windows give a way to arrange pitches so that every semitone-containing trichord class occurs exactly once. The conjecture asks when such an arrangement is impossible.",
+      "statement": "For each integer $n\\ge 6$, let $C(n)$ mean that the $n$-tone equal temperament admits a trichord cycle as defined below. Feldman conjectures that the temperaments with no such cycle are exactly the six-tone, seven-tone, and eleven-tone equal temperaments.\n\n$$\n\\forall n\\in\\mathbb{Z},\\qquad n\\ge 6 \\ \\Longrightarrow\\\n\\bigl(\\neg C(n)\\ \\Longleftrightarrow\\ n\\in\\{6,7,11\\}\\bigr).\n$$",
+      "title": "Feldman’s conjecture on equal temperaments without trichord cycles"
+    },
+    "zh": {
+      "contribution": "猜想将无三音组周期的等分律完整分类为六、七、十一等分律。周期的定义同时允许半音阶三音组的级进型和锯齿型呈现。",
+      "credit": "David Victor Feldman 在开放问题十三点二的第一分句提出这项猜想。他的论文报告了三个非存在例的机器验证，并另有一项定理分类锯齿型周期。",
+      "motivation": "把连续三个音高类组成的窗口沿循环词逐个读出，可以研究每种含半音的三音组平移类能否恰好出现一次。该猜想询问哪些等分律无法实现这种排列。",
+      "statement": "对每个整数 $n\\ge 6$，令 $C(n)$ 表示 $n$ 等分律存在下文定义的三音组周期。Feldman 猜想，不存在此类周期的恰为六、七、十一等分律。\n\n$$\n\\forall n\\in\\mathbb{Z},\\qquad n\\ge 6 \\ \\Longrightarrow\\\n\\bigl(\\neg C(n)\\ \\Longleftrightarrow\\ n\\in\\{6,7,11\\}\\bigr).\n$$",
+      "title": "Feldman 关于不存在三音组周期的等分律的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-134228-C99C-EqualTemperamentsWithoutTrichordCycles",
+  "review_scope": {
+    "boundary_cases": "The length is at least three, wraparound windows are included, and the class index shift attains both endpoints including the chromatic class.",
+    "correspondence": {
+      "conclusion": "The eligible temperaments without a cycle are exactly six, seven, and eleven. Every other eligible temperament admits a cycle.",
+      "correspondence": "Finite indices implement modular offsets, translated set equality models realization, and the two conjuncts impose window coverage and unique occurrence of each class.",
+      "definitions": "The cycle uses consecutive windows of a cyclic word, with classes of three-element sets defined by translation. Finite indices implement the word and enumerate the same class labels.",
+      "hypotheses": "At least six pitch classes are required. The cycle definition allows both chromatic presentations and any starting pitch.",
+      "reviewer": "site-review-F1MJcRuFApb147rEJohAPSVHQz-BBPeuBnrtrXFRkAw",
+      "scope": "The target is the first classification in Open Problem Thirteen dot Two. The scalar cycle question and the balance enumeration ask about distinct predicates.",
+      "source_statement": "The first clause of Open Problem Thirteen dot Two on page twenty asks for the classification of temperaments with no cycles and conjectures the complete list."
+    },
+    "dependencies": "The Lean proposition uses finite indices, modular arithmetic and set equality. The source computations and theorems supply partial evidence for the conjecture.",
+    "domains": "Temperament sizes are integers at least six. Pitches are residues modulo the size and positions are residues modulo the size reduced by three.",
+    "nonvacuity": "The source records cycles for eight and nine and reports nonexistence for the three listed sizes. The conjecture asserts existence beyond the finite examples.",
+    "preparer": "site-publication-1448b9492cc88a94a4b3277514fcd35f8f32e369",
+    "reviewer": "site-review-F1MJcRuFApb147rEJohAPSVHQz-BBPeuBnrtrXFRkAw",
+    "source_sha256": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd",
+    "target_digest": "aaaff4df69573cc7cfa26d6e72d021db2cecec102592217823424d7485745e4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Victor Feldman"
+    ],
+    "locator": "Section Thirteen, Open Problem Thirteen dot Two, first clause, page twenty. Section Four, Definition Four dot One and its preceding paragraph, page nine. Section Eleven, Table Two and the paragraph on total existence, page eighteen.",
+    "path": "README.md",
+    "prior_credit": "Feldman proposes the classification and reports nonexistence in six-tone, seven-tone and eleven-tone equal temperament. Appendix E reports machine verification of those three cases. Theorem Eight dot Three in the same paper classifies zigzag cycles.",
+    "revision": "1448b9492cc88a94a4b3277514fcd35f8f32e369",
+    "sha256": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd"
+  },
+  "source_digest": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd",
+  "sources": {
+    "README.md": {
+      "sha256": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (hn : 6 ≤ n),\n    let cyclicIndex (i : Fin (n - 3)) (offset : Nat) : Fin (n - 3) :=\n      ⟨(i.val + offset) % (n - 3), Nat.mod_lt _ (by omega)⟩\n    let windowRealizes (pitchWord : Fin (n - 3) → ZMod n) (i k : Fin (n - 3)) : Prop :=\n      ∃ t : ZMod n,\n        ({pitchWord i, pitchWord (cyclicIndex i 1), pitchWord (cyclicIndex i 2)} :\n          Set (ZMod n)) = {t, t + 1, t + ((k.val + 2 : Nat) : ZMod n)}\n    let hasCycle : Prop :=\n      ∃ pitchWord : Fin (n - 3) → ZMod n,\n        (∀ i : Fin (n - 3), ∃ k : Fin (n - 3), windowRealizes pitchWord i k) ∧\n        (∀ k : Fin (n - 3), ∃! i : Fin (n - 3), windowRealizes pitchWord i k)\n    (¬ hasCycle) ↔ (n = 6 ∨ n = 7 ∨ n = 11)\n",
+    "state": "preparing",
+    "target_digest": "aaaff4df69573cc7cfa26d6e72d021db2cecec102592217823424d7485745e4b"
+  },
+  "target_id": "proposition"
+}
