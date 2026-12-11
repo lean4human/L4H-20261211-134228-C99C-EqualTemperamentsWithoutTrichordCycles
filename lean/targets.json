@@ -24,6 +24,30 @@
           "value": "这一分类将确定哪些等分律存在恰好遍历每种含半音三音组类型一次的循环排列，并允许半音阶三音组采用两种呈现形式中的任一种。"
         }
       },
+      "review": {
+        "boundary_cases": "The length is at least three, wraparound windows are included, and the class index shift attains both endpoints including the chromatic class.",
+        "correspondence": {
+          "conclusion": "The eligible temperaments without a cycle are exactly six, seven, and eleven. Every other eligible temperament admits a cycle.",
+          "correspondence": "Finite indices implement modular offsets, translated set equality models realization, and the two conjuncts impose window coverage and unique occurrence of each class.",
+          "definitions": "The cycle uses consecutive windows of a cyclic word, with classes of three-element sets defined by translation. Finite indices implement the word and enumerate the same class labels.",
+          "hypotheses": "At least six pitch classes are required. The cycle definition allows both chromatic presentations and any starting pitch.",
+          "reviewer": "site-review-F1MJcRuFApb147rEJohAPSVHQz-BBPeuBnrtrXFRkAw",
+          "scope": "The target is the first classification in Open Problem Thirteen dot Two. The scalar cycle question and the balance enumeration ask about distinct predicates.",
+          "source_statement": "The first clause of Open Problem Thirteen dot Two on page twenty asks for the classification of temperaments with no cycles and conjectures the complete list."
+        },
+        "dependencies": "The Lean proposition uses finite indices, modular arithmetic and set equality. The source computations and theorems supply partial evidence for the conjecture.",
+        "domains": "Temperament sizes are integers at least six. Pitches are residues modulo the size and positions are residues modulo the size reduced by three.",
+        "evidence": {
+          "audit_sha256": "8dc187f7750cff1b1adccbf92fa16c63f6607b066bd6fc9c676d27d199b1210c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d8fc1bcf18d5cfd139ec02087bf4906630f2b74ebd8f59a3ddd12425e2d9d50e"
+        },
+        "nonvacuity": "The source records cycles for eight and nine and reports nonexistence for the three listed sizes. The conjecture asserts existence beyond the finite examples.",
+        "preparer": "site-publication-1448b9492cc88a94a4b3277514fcd35f8f32e369",
+        "reviewer": "site-review-F1MJcRuFApb147rEJohAPSVHQz-BBPeuBnrtrXFRkAw",
+        "source_sha256": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd",
+        "target_digest": "aaaff4df69573cc7cfa26d6e72d021db2cecec102592217823424d7485745e4b"
+      },
       "source": {
         "authors": [
           "David Victor Feldman"
@@ -34,7 +58,7 @@
         "revision": "1448b9492cc88a94a4b3277514fcd35f8f32e369",
         "sha256": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aaaff4df69573cc7cfa26d6e72d021db2cecec102592217823424d7485745e4b"
     }
   }
