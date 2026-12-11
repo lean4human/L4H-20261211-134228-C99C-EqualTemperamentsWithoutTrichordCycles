@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-134228-C99C-EqualTemperamentsWithoutTrichordCycles",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 6$, let $C(n)$ mean that the $n$-tone equal temperament admits a trichord cycle as defined below. Feldman conjectures that the temperaments with no such cycle are exactly the six-tone, seven-tone, and eleven-tone equal temperaments.\n\n$$\n\\forall n\\in\\mathbb{Z},\\qquad n\\ge 6 \\ \\Longrightarrow\\\n\\bigl(\\neg C(n)\\ \\Longleftrightarrow\\ n\\in\\{6,7,11\\}\\bigr).\n$$",
+          "title": "Feldman’s conjecture on equal temperaments without trichord cycles",
+          "value": "The classification would determine which equal temperaments admit a cyclic arrangement that visits each semitone-containing trichord type exactly once, allowing either presentation of the chromatic type."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 6$，令 $C(n)$ 表示 $n$ 等分律存在下文定义的三音组周期。Feldman 猜想，不存在此类周期的恰为六、七、十一等分律。\n\n$$\n\\forall n\\in\\mathbb{Z},\\qquad n\\ge 6 \\ \\Longrightarrow\\\n\\bigl(\\neg C(n)\\ \\Longleftrightarrow\\ n\\in\\{6,7,11\\}\\bigr).\n$$",
+          "title": "Feldman 关于不存在三音组周期的等分律的猜想",
+          "value": "这一分类将确定哪些等分律存在恰好遍历每种含半音三音组类型一次的循环排列，并允许半音阶三音组采用两种呈现形式中的任一种。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Victor Feldman"
+        ],
+        "locator": "Section Thirteen, Open Problem Thirteen dot Two, first clause, page twenty. Section Four, Definition Four dot One and its preceding paragraph, page nine. Section Eleven, Table Two and the paragraph on total existence, page eighteen.",
+        "path": "README.md",
+        "prior_credit": "Feldman proposes the classification and reports nonexistence in six-tone, seven-tone and eleven-tone equal temperament. Appendix E reports machine verification of those three cases. Theorem Eight dot Three in the same paper classifies zigzag cycles.",
+        "revision": "1448b9492cc88a94a4b3277514fcd35f8f32e369",
+        "sha256": "1693ebdeaaa9e97b2dbfdc409ad50b1d83e910842ac056ffa50062a3efb69ccd"
+      },
+      "state": "preparing",
+      "target_digest": "aaaff4df69573cc7cfa26d6e72d021db2cecec102592217823424d7485745e4b"
+    }
+  }
 }
